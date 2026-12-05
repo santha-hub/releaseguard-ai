@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReleaseGuard AI — Local Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    textarea, input { width: 100%; box-sizing: border-box; padding: 0.6rem; margin-top: 0.35rem; margin-bottom: 1rem; }
+    button { padding: 0.65rem 1.2rem; cursor: pointer; }
+    pre { background: #f4f4f6; padding: 1rem; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>ReleaseGuard AI</h1>
+  <p>Paste release notes and optionally provide a staging or live URL to verify with Chromium.</p>
+
+  <form method="post" action="/analyze">
+    <label for="url">Optional URL to inspect (e.g., https://example.com)</label>
+    <input id="url" name="url" type="url" value="{{ url }}" placeholder="https://example.com" />
+
+    <label for="notes">Release Notes / Changes</label>
+    <textarea id="notes" name="notes" rows="6" required placeholder="- Updated auth token expiry&#10;- Migrated payments webhook">{{ notes }}</textarea>
+
+    <button type="submit">Evaluate Release</button>
+  </form>
+
+  {% if url_check %}
+    <h2>Chromium Check</h2>
+    <pre>{{ url_check }}</pre>
+  {% endif %}
+
+  {% if result %}
+    <h2>Release Assessment</h2>
+    <pre>{{ result }}</pre>
+  {% endif %}
+</body>
+</html>
